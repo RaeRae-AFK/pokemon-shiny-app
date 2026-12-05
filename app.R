@@ -24,7 +24,7 @@ type_choices <- sort(unique(df$type1))
 label_of <- function(col) names(stat_choices)[match(col, stat_choices)]
 
 ui <- fluidPage(
-  titlePanel("Pokémon Stats: Who Is Strong, and Who Is Rare?"),
+  titlePanel("Pokémon Stats: Who Is Strong and Who Is Rare?"),
   
   sidebarLayout(
     sidebarPanel(
@@ -130,23 +130,26 @@ server <- function(input, output, session) {
     d <- filtered()
     req(nrow(d) > 0)
     lab <- label_of(input$stat)
-    par(mar = c(8, 4, 4, 2))
+    par(mar = c(11, 4, 4, 2))
     
     if (input$view == "Compare all types") {
       avg <- tapply(d[[input$stat]], d$type1, mean)
       avg <- sort(avg, decreasing = TRUE)
       barplot(avg, las = 2, col = "tomato",
               main = paste("Average", lab, "by primary type"),
+              xlab = "Primary type",
               ylab = paste("Average", lab))
     } else {
       sub <- d[d$type1 == input$typeChoice, ]
       req(nrow(sub) > 0)
+      par(mar = c(11, 4, 4, 2))  # extra room for long Pokémon names
       vals <- sub[[input$stat]]
       names(vals) <- sub$name
       vals <- sort(vals, decreasing = TRUE)
-      barplot(vals, las = 2, col = "orange",
+      barplot(vals, las = 2, col = "orange", cex.names = 0.8,
               main = paste(lab, "of", input$typeChoice, "type Pokémon"),
               ylab = lab)
+      mtext("Pokémon", side = 1, line = 9)  # axis label below the names
     }
   })
   
@@ -183,7 +186,8 @@ server <- function(input, output, session) {
       "a primary type changes a Pokémon's stats.</p>",
       "<p>My name is <b>Rachel Chung</b> and I am a 3rd year Data Science student at Carleton University. ",
       "I am interested in data visualization, statistical analysis, and discovering patterns in data. This app explores Pokémon data through interactive visualizations and analyses, allowing users to uncover interesting trends and compare different Pokémon.</p>",
-      "<p>Source data: the Pokémon CSV provided for this course (DATA 2500) (801 Pokémon, 41 columns).</p>"
+      "<p>Source data: the Pokémon CSV provided for the course DATA 2500.</p>",
+      "<p>Open sourced on <a href='https://github.com/RaeRae-AFK/pokemon-shiny-app' target='_blank'>GitHub</a>.</p>"
     ))
   })
 }

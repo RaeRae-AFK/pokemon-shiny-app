@@ -23,7 +23,7 @@ type_choices <- c("bug", "dark", "dragon", "electric", "fairy", "fighting", "fir
 shinyUI(fluidPage(
 
   # Application title
-  titlePanel("Pokémon Stats: Who Is Strong, and Who Is Rare?"),
+  titlePanel("Pokémon - Who Is Strong and Who Is Rare?"),
 
   sidebarLayout(
     sidebarPanel(
